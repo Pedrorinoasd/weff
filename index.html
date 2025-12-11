@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Finance | Telecommunications & Networks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. CSS VARIABLES & RESET
+           ========================================= */
+        :root {
+            /* Palette: Deep Space & Connectivity */
+            --space-black: #02040F;
+            --midnight-blue: #002B5B;
+            --nebula-cyan: #00D4FF;
+            --star-white: #FFFFFF;
+            --text-grey: #B0C4DE;
+            --accent-gold: #FFD700;
+            
+            --font-head: 'Exo 2', sans-serif; /* Futuristic/Tech */
+            --font-body: 'Roboto', sans-serif;
+            
+            --container-width: 1200px;
+            --section-padding: 100px 0;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--space-black);
+            color: var(--text-grey);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-head);
+            font-weight: 700;
+            color: var(--star-white);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        /* =========================================
+           2. UTILITIES
+           ========================================= */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .text-center { text-align: center; }
+
+        .section-header {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            display: block;
+            color: var(--nebula-cyan);
+            font-family: var(--font-head);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            letter-spacing: 4px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            background: linear-gradient(to right, #fff, #00D4FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: transparent;
+            color: var(--nebula-cyan);
+            border: 2px solid var(--nebula-cyan);
+            font-family: var(--font-head);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--nebula-cyan);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        .btn:hover {
+            color: var(--space-black);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+        }
+
+        /* =========================================
+           3. HEADER
+           ========================================= */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background: rgba(2, 4, 15, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 20px 0;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-head);
+            font-size: 1.8rem;
+            color: var(--star-white);
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--nebula-cyan);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        nav a {
+            color: var(--star-white);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: var(--nebula-cyan);
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+        }
+
+        /* =========================================
+           4. HERO SECTION
+           ========================================= */
+        .hero {
+            height: 100vh;
+            background: radial-gradient(circle at center, #0a192f 0%, #02040F 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        /* Star Background Effect */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            opacity: 0.6;
+            animation: stars 120s linear infinite;
+        }
+
+        @keyframes stars {
+            0% { background-position: 0 0, 40px 60px, 130px 270px; }
+            100% { background-position: 550px 550px, 390px 410px, 680px 820px; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+        }
+
+        .hero p {
+            color: #B0C4DE;
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* =========================================
+           5. ABOUT US
+           ========================================= */
+        .about {
+            padding: var(--section-padding);
+            background-color: var(--space-black);
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 4px;
+            box-shadow: 0 0 30px rgba(0, 43, 91, 0.5);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        /* =========================================
+           6. SERVICES
+           ========================================= */
+        .services {
+            padding: var(--section-padding);
+            background: linear-gradient(180deg, var(--space-black) 0%, #050A19 100%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--nebula-cyan);
+            box-shadow: 0 10px 40px -10px rgba(0, 212, 255, 0.2);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--nebula-cyan);
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* =========================================
+           7. ADVANTAGES
+           ========================================= */
+        .advantages {
+            padding: var(--section-padding);
+            background-color: var(--space-black);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .advantages .section-subtitle {
+            color: var(--accent-gold);
+        }
+
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .adv-item {
+            text-align: center;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.05), transparent);
+        }
+
+        .adv-item h4 {
+            color: var(--star-white);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+
+        /* =========================================
+           8. NETWORK PROCESS
+           ========================================= */
+        .process {
+            padding: var(--section-padding);
+            background: #050A19;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .step::after {
+            content: '→';
+            position: absolute;
+            right: -10px;
+            top: 20%;
+            font-size: 2rem;
+            color: var(--nebula-cyan);
+            opacity: 0.5;
+        }
+
+        .step:last-child::after { display: none; }
+
+        .step-num {
+            font-family: var(--font-head);
+            font-size: 3.5rem;
+            color: rgba(255, 255, 255, 0.05);
+            font-weight: 700;
+            margin-bottom: -15px;
+            position: relative;
+            z-index: 0;
+        }
+
+        .step-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =========================================
+           9. CONTACT
+           ========================================= */
+        .contact {
+            padding: var(--section-padding);
+            background-color: var(--space-black);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            background: rgba(255, 255, 255, 0.02);
+            padding: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-info {
+            padding-right: 40px;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .info-item {
+            margin-bottom: 30px;
+        }
+
+        .info-item h5 {
+            color: var(--nebula-cyan);
+            font-family: var(--font-head);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .info-item p {
+            font-size: 1.1rem;
+            color: var(--star-white);
+            margin: 0;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.5);
+            color: var(--star-white);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--nebula-cyan);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+        }
+
+        textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* =========================================
+           10. FOOTER
+           ========================================= */
+        footer {
+            background-color: #000;
+            color: var(--text-grey);
+            padding: 60px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 3rem; }
+            .about-grid, .contact-container { grid-template-columns: 1fr; }
+            .adv-grid, .process-steps { flex-direction: column; }
+            .contact-info { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding-right: 0; padding-bottom: 40px; margin-bottom: 40px; }
+            .step::after { display: none; }
+            .nav-wrapper { flex-direction: column; gap: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">STAR <span>FINANCE</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#about">Company</a></li>
+                    <li><a href="#services">Networks</a></li>
+                    <li><a href="#advantages">Technology</a></li>
+                    <li><a href="#process">Deploy</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Connectivity at the <br> Speed of Light</h1>
+            <p>Star Finance provides enterprise-grade wireless telecommunications and proprietary network solutions. We engineer the digital infrastructure of tomorrow in Aquiraz.</p>
+            <a href="#contact" class="btn">Connect Now</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="container about-grid">
+            <div class="about-text">
+                <span class="section-subtitle">Who We Are</span>
+                <h2 class="section-title">Stellar Infrastructure</h2>
+                <p>Based in Aquiraz, Ceara, STAR FINANCE LTDA is a cutting-edge technology firm specializing in "Wired and Wireless Telecommunications." Led by Pedro Augusto Peralta Vitorino, we build and manage robust online service networks.</p>
+                <p>Despite the "Finance" in our name, our capital is connectivity. We focus on "Information" and "Proprietary online service networks," delivering secure, high-speed data transmission channels for businesses that demand zero downtime.</p>
+                <p>Whether deploying fiber optics or establishing secure wireless nodes, Star Finance bridges the gap between local enterprises and the global digital ecosystem.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Global Network Infrastructure">
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Our Capabilities</span>
+                <h2 class="section-title">Network Solutions</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">&#128246;</div> <h3>Wireless Telecommunications</h3>
+                    <p>We implement advanced wireless communication systems (except satellite) to ensure seamless coverage and high-bandwidth access for remote and urban operations.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">&#128421;</div> <h3>Proprietary Networks</h3>
+                    <p>We design and manage private online service networks for corporations requiring dedicated bandwidth, enhanced security, and custom protocols.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">&#128202;</div> <h3>Information Infrastructure</h3>
+                    <p>Our solutions support the heavy lifting of the information sector, providing the backbone for data processing, hosting, and transmission.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="advantages" class="advantages">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Why Star Finance</span>
+                <h2 class="section-title">The Competitive Edge</h2>
+            </div>
+
+            <div class="adv-grid">
+                <div class="adv-item">
+                    <h4>High Availability</h4>
+                    <p>Our network architecture is designed for redundancy. We ensure your critical data keeps flowing even during localized outages.</p>
+                </div>
+                <div class="adv-item">
+                    <h4>Ceara Hub</h4>
+                    <p>Located in Aquiraz, we are strategically positioned near major data cables, offering superior latency and connectivity for the region.</p>
+                </div>
+                <div class="adv-item">
+                    <h4>Future-Proof</h4>
+                    <p>We continuously upgrade our infrastructure to support emerging technologies like IoT, 5G integration, and high-frequency trading.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">Implementation</span>
+                <h2 class="section-title">Deployment Protocol</h2>
+            </div>
+
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-num">01</div>
+                    <div class="step-content">
+                        <h3>Survey</h3>
+                        <p>We analyze your geographic location and bandwidth requirements to design a custom network topology.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-num">02</div>
+                    <div class="step-content">
+                        <h3>Install</h3>
+                        <p>Our technicians deploy the necessary hardware (cabling, routers, antennas) with precision and speed.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <div class="step-num">03</div>
+                    <div class="step-content">
+                        <h3>Activate</h3>
+                        <p>We launch your private network connection, providing 24/7 monitoring and technical support.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Initiate Uplink</span>
+                <h2 class="section-title">Power Your Network</h2>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="info-item">
+                        <h5>Headquarters</h5>
+                        <p>AQUIRAZ, CEARA<br>Brazil</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <h5>Electronic Mail</h5>
+                        <p>info@starfinance.pro</p>
+                    </div>
+
+                    <div class="info-item">
+                        <h5>Key Principal</h5>
+                        <p>Pedro Augusto Peralta Vitorino</p>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form action="#" method="POST">
+                        <input type="text" placeholder="Name / Organization" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <select>
+                            <option value="" disabled selected>Service Interest</option>
+                            <option value="Wireless">Wireless Connectivity</option>
+                            <option value="Network">Private Network</option>
+                            <option value="Infrastructure">Infrastructure Build</option>
+                        </select>
+                        <textarea placeholder="Describe your technical needs..."></textarea>
+                        <button type="submit" class="btn">Establish Link</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 STAR FINANCE LTDA. All Rights Reserved.</p>
+            <p style="font-size: 0.8rem; margin-top: 10px; color: var(--text-grey);">Wired and Wireless Telecommunications | Proprietary Online Service Networks</p>
+        </div>
+    </footer>
+
+</body>
+</html>
